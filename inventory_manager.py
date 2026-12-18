@@ -134,7 +134,7 @@ def display_summary(inventory):
     print(f"Unique items: {len(inventory)}")
     print(f"Total quantity: {total}")
     print(f"Low-stock items: {low_stock}")
-    print("\nItems by category:")
+    print("Items by category:")
     for category, count in categories.items():
         print(f"{category}: {count}")
 def display_menu():
