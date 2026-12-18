@@ -117,6 +117,9 @@ def search_inventory(inventory):
             found = True
     if not found:
         print("No inventory items matched your search.")
+        if not inventory:
+            print("No inventory items found.")
+            return
 def display_summary(inventory):
     categories = {}
     total = 0
