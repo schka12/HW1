@@ -117,6 +117,9 @@ def search_inventory(inventory):
             found = True
     if not found:
         print("No inventory items matched your search.")
+        if not inventory:
+            print("No inventory items found.")
+            return
 def display_summary(inventory):
     categories = {}
     total = 0
@@ -127,15 +130,15 @@ def display_summary(inventory):
             low_stock += 1
         category = item["category"].lower()
         if category in categories:
-            categories[category] += 1
+            categories[category][1] += 1
         else:
-            categories[category] = 1
+            categories[category] = [item["category"], 1]
     print("Inventory Summary")
     print(f"Unique items: {len(inventory)}")
     print(f"Total quantity: {total}")
     print(f"Low-stock items: {low_stock}")
     print("Items by category:")
-    for category, count in categories.items():
+    for category, count in categories.values()
         print(f"{category}: {count}")
 def display_menu():
     print("Inventory Manager")
